@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeLine - Blood Donor Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        <span class="logo-icon">+</span>
+        LifeLine
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="/" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="search.html">Find Donors</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <a href="donor-login.html" class="login-btn">Donor Login</a>
+        <a href="seeker-login.html" class="login-btn">Seeker Login</a>
+        <a href="admin-login.html" class="login-btn">Admin Login</a>
+        <a href="register.html" class="register-btn">Become a Donor</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        ☰
+    </button>
+
+</header>
+
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">❤ EVERY DONATION MATTERS</span>
+
+            <h1>
+                Donate Blood.<br>
+                <span>Save Lives.</span>
+            </h1>
+
+            <p>
+                A single donation can make a big difference.
+                Join our community of blood donors and help
+                someone get a second chance at life.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="register.html" class="primary-btn">
+                    Become a Donor →
+                </a>
+
+                <a href="seeker-login.html" class="secondary-btn">
+                    Find Blood Donors
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h2>1000+</h2>
+                    <p>Registered Donors</p>
+                </div>
+
+                <div>
+                    <h2>500+</h2>
+                    <p>Lives Supported</p>
+                </div>
+
+                <div>
+                    <h2>24/7</h2>
+                    <p>Access to Requests</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=900"
+                alt="Blood donation at a medical center">
+
+            <div class="image-card">
+
+                <span class="card-icon">❤</span>
+
+                <div>
+                    <strong>Be someone's hero</strong>
+                    <p>Your donation saves lives</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="blood-section">
+
+        <div class="section-heading">
+
+            <span>WELCOME TO LIFELINE</span>
+
+            <h2>How Would You Like to Continue?</h2>
+
+            <p>Select your role to access your account.</p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+
+                <div class="step-number">❤</div>
+
+                <h3>I'm a Donor</h3>
+
+                <p>
+                    Already registered?
+                    Login to manage your donor profile.
+                </p>
+
+                <a href="donor-login.html" class="primary-btn">
+                    Donor Login →
+                </a>
+
+                <p>New donor?</p>
+
+                <a href="register.html" class="text-link">
+                    Register Here
+                </a>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">+</div>
+
+                <h3>I'm a Blood Seeker</h3>
+
+                <p>
+                    Need blood?
+                    Login to search for available blood donors.
+                </p>
+
+                <a href="seeker-login.html" class="primary-btn">
+                    Seeker Login →
+                </a>
+
+                <p>New user?</p>
+
+                <a href="seeker-register.html" class="text-link">
+                    Create Account
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="blood-section">
+
+        <div class="section-heading">
+
+            <span>OUR DONOR COMMUNITY</span>
+
+            <h2>Explore Blood Groups</h2>
+
+            <p>Find the right blood group and connect with donors.</p>
+
+        </div>
+
+
+        <div class="blood-grid">
+
+            <a href="search.html?blood_group=A%2B" class="blood-card">A+</a>
+            <a href="search.html?blood_group=A-" class="blood-card">A-</a>
+            <a href="search.html?blood_group=B%2B" class="blood-card">B+</a>
+            <a href="search.html?blood_group=B-" class="blood-card">B-</a>
+            <a href="search.html?blood_group=O%2B" class="blood-card">O+</a>
+            <a href="search.html?blood_group=O-" class="blood-card">O-</a>
+            <a href="search.html?blood_group=AB%2B" class="blood-card">AB+</a>
+            <a href="search.html?blood_group=AB-" class="blood-card">AB-</a>
+
+        </div>
+
+        <a href="search.html" class="text-link">
+            Search Available Donors →
+        </a>
+
+    </section>
+
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <span class="tag">ABOUT LIFELINE</span>
+
+            <h2>
+                Connecting Donors.<br>
+                <span>Creating Hope.</span>
+            </h2>
+
+            <p>
+                LifeLine is a blood donor management platform
+                designed to connect blood donors with people
+                who need blood. Our goal is to make donor
+                discovery easier, faster and more accessible.
+            </p>
+
+            <a href="register.html" class="primary-btn">
+                Join Our Community →
+            </a>
+
+        </div>
+
+
+        <div class="about-box">
+
+            <div class="about-icon">♥</div>
+
+            <h3>One Donation</h3>
+
+            <p>
+                One meaningful contribution can help save lives.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="how-section">
+
+        <div class="section-heading">
+
+            <span>SIMPLE PROCESS</span>
+
+            <h2>How LifeLine Works</h2>
+
+            <p>Three simple steps to connect with blood donors.</p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+
+                <div class="step-number">01</div>
+
+                <h3>Register</h3>
+
+                <p>Create an account and provide your basic details.</p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">02</div>
+
+                <h3>Search</h3>
+
+                <p>Search for donors using blood group and location.</p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">03</div>
+
+                <h3>Connect</h3>
+
+                <p>Contact suitable donors and coordinate through a hospital.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer id="contact">
+
+    <div class="footer-content">
+
+        <a href="/" class="logo footer-logo">
+            <span class="logo-icon">+</span>
+            LifeLine
+        </a>
+
+        <p>Every drop counts. Every life matters.</p>
+
+        <p class="copyright">
+            © 2026 LifeLine Blood Donor Management System.
+            All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

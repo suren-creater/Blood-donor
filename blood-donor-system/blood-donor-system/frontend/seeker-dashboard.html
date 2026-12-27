@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seeker Dashboard | LifeLine</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Life<span>Line</span></div>
+
+    <nav style="display:flex; align-items:center; gap:28px;">
+        <a href="index.html">Home</a>
+        <a href="search.html">Find Donors</a>
+
+        <a href="#" onclick="seekerLogout(event)"
+           style="background:#fff1f1;color:#b42318;padding:9px 18px;border-radius:20px;font-weight:600;">
+            Logout
+        </a>
+    </nav>
+</header>
+
+<!-- MY BLOOD REQUESTS -->
+
+<div class="dashboard-table-card" style="margin-top:25px;">
+
+    <div class="table-heading">
+        <h2>My Blood Requests</h2>
+    </div>
+
+    <div id="myBloodRequests" style="padding:20px;">
+        Loading requests...
+    </div>
+
+</div>
+
+<section class="dashboard-section">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Blood Seeker Dashboard</h1>
+            <p>Welcome to your LifeLine account.</p>
+        </div>
+
+        <span class="admin-label">Blood Seeker</span>
+    </div>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Required Blood Group</p>
+            <h2 id="requiredGroup">-</h2>
+            <span>Blood group needed</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Blood Units</p>
+            <h2 id="requiredUnits">-</h2>
+            <span>Units requested</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Request Status</p>
+            <h2 id="requestStatus">-</h2>
+            <span>Current request status</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Account Status</p>
+            <h2>Active</h2>
+            <span>LifeLine member</span>
+        </div>
+
+    </div>
+
+    <!-- SEEKER PROFILE -->
+
+    <div class="dashboard-table-card">
+
+        <div class="table-heading">
+            <h2>My Seeker Profile</h2>
+        </div>
+
+        <div style="padding:20px; line-height:2;">
+
+            <p><strong>Name:</strong>
+                <span id="seekerName">Loading...</span>
+            </p>
+
+            <p><strong>Email:</strong>
+                <span id="seekerEmail">Loading...</span>
+            </p>
+
+            <p><strong>Phone:</strong>
+                <span id="seekerPhone">Loading...</span>
+            </p>
+
+            <p><strong>City:</strong>
+                <span id="seekerCity">Loading...</span>
+            </p>
+
+        </div>
+
+    </div>
+
+<!-- CREATE BLOOD REQUEST FORM -->
+
+<div class="dashboard-table-card" style="margin-top:25px;">
+
+    <div class="table-heading">
+        <h2>Create Blood Request</h2>
+    </div>
+
+    <form id="bloodRequestForm" style="padding:20px;">
+
+        <div class="form-group">
+            <label>Blood Group *</label>
+            <select id="requestBloodGroup" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Units Required *</label>
+            <input type="number" id="requestUnits"
+                   min="1" required placeholder="Enter units">
+        </div>
+
+        <div class="form-group">
+            <label>Hospital Name *</label>
+            <input type="text" id="requestHospital"
+                   required placeholder="Enter hospital name">
+        </div>
+
+        <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="requestCity"
+                   required placeholder="Enter city">
+        </div>
+
+        <div class="form-group">
+            <label>Required Date *</label>
+            <input type="date" id="requestDate" required>
+        </div>
+
+        <div class="form-group">
+            <label>Additional Details</label>
+            <textarea id="requestDetails"
+                      placeholder="Enter additional details"></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn"
+                id="submitBloodRequest">
+            Submit Blood Request
+        </button>
+
+        <p id="bloodRequestMessage"
+           style="margin-top:15px;"></p>
+
+    </form>
+
+</div>
+
+    <!-- BLOOD REQUEST -->
+
+    <div class="dashboard-table-card" style="margin-top:25px;">
+
+        <div style="padding:20px;">
+
+            <h2>Blood Request</h2>
+
+            <p style="margin:12px 0;">
+                Search for available donors who match your required blood group.
+            </p>
+
+            <button
+                onclick="window.location.href='seeker-search.html'"
+                style="padding:12px 22px; background:#c62828; color:white; border:none; border-radius:8px; cursor:pointer;">
+
+                Find Blood Donors
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <p>© 2026 LifeLine Blood Donor Management System</p>
+</footer>
+
+<script>
+
+// PAGE LOAD
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    console.log("DASHBOARD SCRIPT STARTED");
+
+console.log("SEEKER DATA:",
+    sessionStorage.getItem("seeker")
+);
+
+    // GET SEEKER SESSION
+
+    let seekerData = null;
+
+    try {
+
+        const storedSeeker = sessionStorage.getItem("seeker");
+
+        seekerData = storedSeeker
+            ? JSON.parse(storedSeeker)
+            : null;
+
+    } catch (error) {
+
+        console.error("Session Error:", error);
+
+    }
+
+    // CHECK SEEKER LOGIN
+
+    if (!seekerData || !seekerData.seeker_id) {
+
+        alert("Please login as a Blood Seeker.");
+
+        window.location.href =
+            "http://127.0.0.1:5500/frontend/seeker-login.html";
+
+        return;
+    }
+
+    console.log("Seeker Session:", seekerData);
+
+    // DISPLAY PROFILE
+
+    document.getElementById("seekerName").textContent =
+        seekerData.full_name || "-";
+
+    document.getElementById("seekerEmail").textContent =
+        seekerData.email || "-";
+
+    document.getElementById("seekerPhone").textContent =
+        seekerData.phone || "-";
+
+    document.getElementById("seekerCity").textContent =
+        seekerData.city || "-";
+
+    // LOAD REQUESTS
+
+    loadMyBloodRequests(seekerData.seeker_id);
+
+});
+
+
+// LOAD BLOOD REQUESTS
+
+async function loadMyBloodRequests(seekerId) {
+
+    const requestContainer =
+        document.getElementById("myBloodRequests");
+
+    try {
+
+        const response = await fetch(
+            `/api/seeker/requests/${seekerId}`,
+            {
+                method: "GET",
+                credentials: "include"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            requestContainer.textContent =
+                result.message || "Unable to load blood requests.";
+
+            console.error("Request API Error:", response.status, result);
+
+            return;
+        }
+
+        if (!result.requests || result.requests.length === 0) {
+
+            requestContainer.textContent =
+                "No blood requests found.";
+
+            document.getElementById("requiredGroup").textContent = "-";
+            document.getElementById("requiredUnits").textContent = "-";
+            document.getElementById("requestStatus").textContent = "-";
+
+            return;
+        }
+
+        requestContainer.innerHTML = "";
+
+        result.requests.forEach(request => {
+
+            const card = document.createElement("div");
+
+            card.style.padding = "15px";
+            card.style.marginBottom = "15px";
+            card.style.border = "1px solid #ddd";
+            card.style.borderRadius = "10px";
+            card.style.lineHeight = "2";
+
+            function addDetail(label, value) {
+
+                const paragraph = document.createElement("p");
+
+                const strong = document.createElement("strong");
+
+                strong.textContent = label + ": ";
+
+                paragraph.appendChild(strong);
+
+                paragraph.appendChild(
+                    document.createTextNode(
+                        value === null || value === undefined || value === ""
+                            ? "None"
+                            : String(value)
+                    )
+                );
+
+                card.appendChild(paragraph);
+            }
+
+            addDetail("Request ID", request.request_id);
+            addDetail("Blood Group", request.blood_group);
+            addDetail("Units Required", request.units_required);
+            addDetail("Hospital", request.hospital_name);
+            addDetail("City", request.city);
+            addDetail("Required Date", request.required_date);
+            addDetail("Additional Details", request.additional_details);
+            addDetail("Status", request.request_status);
+
+            requestContainer.appendChild(card);
+
+        });
+
+        // LATEST REQUEST DETAILS
+
+        const latestRequest = result.requests[0];
+
+        document.getElementById("requiredGroup").textContent =
+            latestRequest.blood_group || "-";
+
+        document.getElementById("requiredUnits").textContent =
+            latestRequest.units_required ?? "-";
+
+        document.getElementById("requestStatus").textContent =
+            latestRequest.request_status || "-";
+
+    }
+
+    catch (error) {
+
+        requestContainer.textContent =
+            "Unable to connect to server. Please try again.";
+
+        console.error("Blood Request Error:", error);
+
+    }
+
+}
+
+// CREATE BLOOD REQUEST
+
+document.getElementById("bloodRequestForm")
+    .addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("submitBloodRequest");
+    const message = document.getElementById("bloodRequestMessage");
+
+    const bloodRequestData = {
+        blood_group: document.getElementById("requestBloodGroup").value,
+        units_required: document.getElementById("requestUnits").value,
+        hospital_name: document.getElementById("requestHospital").value,
+        city: document.getElementById("requestCity").value,
+        required_date: document.getElementById("requestDate").value,
+        additional_details: document.getElementById("requestDetails").value
+    };
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+
+        const response = await fetch("/api/blood-request/create", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify(bloodRequestData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Request submission failed");
+        }
+
+        message.textContent = result.message;
+        message.style.color = "green";
+
+        document.getElementById("bloodRequestForm").reset();
+
+        const seekerData = JSON.parse(
+            sessionStorage.getItem("seeker")
+        );
+
+        await loadMyBloodRequests(seekerData.seeker_id);
+
+    } catch (error) {
+
+        console.error("Blood Request Submission Error:", error);
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Submit Blood Request";
+
+    }
+
+});
+
+
+// SEEKER LOGOUT
+
+async function seekerLogout(event) {
+
+    event.preventDefault();
+
+    try {
+
+        const response = await fetch(
+            "/api/logout",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Logout failed.");
+        }
+
+        sessionStorage.removeItem("seeker");
+
+        alert("Logged out successfully!");
+
+        window.location.replace(
+            "http://127.0.0.1:5500/frontend/seeker-login.html"
+        );
+
+    }
+
+    catch (error) {
+
+        console.error("Logout Error:", error);
+
+        alert("Unable to connect to server. Please try again.");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

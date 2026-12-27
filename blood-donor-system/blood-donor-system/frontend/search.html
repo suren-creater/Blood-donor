@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Blood Donors | LifeLine</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Life<span>Line</span></div>
+
+    <nav style="display: flex; align-items: center; gap: 28px;">
+        <a href="index.html">Home</a>
+        <a href="donor-login.html">Donor Login</a>
+        <a href="seeker-login.html">Seeker Login</a>
+        <a href="index.html"
+           style="
+             background: #fff1f1;
+             color: #b42318;
+             padding: 9px 18px;
+             border-radius: 20px;
+             font-weight: 600;
+           ">
+            Logout
+        </a>
+    </nav>
+</header>
+
+<section class="search-section">
+
+    <div class="search-heading">
+        <h1>Find Blood Donors</h1>
+        <p>Search for available blood donors near your location.</p>
+    </div>
+
+    <div class="search-box">
+        <div class="form-group">
+            <label for="searchBlood">Blood Group</label>
+            <select id="searchBlood">
+                <option value="">All Blood Groups</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="searchCity">City</label>
+            <input type="text" id="searchCity"
+                placeholder="Enter city name">
+        </div>
+
+        <button type="button" id="searchBtn" class="register-btn">
+            Search Donors
+        </button>
+    </div>
+
+    <h2 class="results-title">Available Donors</h2>
+
+    <p id="resultCount"></p>
+
+    <div class="donor-grid" id="donorResults">
+
+        <div class="donor-card" data-blood="O+" data-city="Chennai">
+            <div class="donor-blood">O+</div>
+            <h3>Arun Kumar</h3>
+            <p>Chennai, Tamil Nadu</p>
+            <span class="available">Available</span>
+            <p>Phone: 9876543210</p>
+        </div>
+
+        <div class="donor-card" data-blood="A+" data-city="Coimbatore">
+            <div class="donor-blood">A+</div>
+            <h3>Priya S</h3>
+            <p>Coimbatore, Tamil Nadu</p>
+            <span class="available">Available</span>
+            <p>Phone: 9876543211</p>
+        </div>
+
+        <div class="donor-card" data-blood="B+" data-city="Tiruppur">
+            <div class="donor-blood">B+</div>
+            <h3>Vijay R</h3>
+            <p>Tiruppur, Tamil Nadu</p>
+            <span class="available">Available</span>
+            <p>Phone: 9876543212</p>
+        </div>
+
+        <div class="donor-card" data-blood="AB+" data-city="Chennai">
+            <div class="donor-blood">AB+</div>
+            <h3>Divya M</h3>
+            <p>Chennai, Tamil Nadu</p>
+            <span class="available">Available</span>
+            <p>Phone: 9876543213</p>
+        </div>
+
+        <div class="donor-card" data-blood="O-" data-city="Salem">
+            <div class="donor-blood">O-</div>
+            <h3>Karthik P</h3>
+            <p>Salem, Tamil Nadu</p>
+            <span class="available">Available</span>
+            <p>Phone: 9876543214</p>
+        </div>
+
+        <div class="donor-card" data-blood="B-" data-city="Madurai">
+            <div class="donor-blood">B-</div>
+            <h3>Meena K</h3>
+            <p>Madurai, Tamil Nadu</p>
+            <span class="available">Available</span>
+            <p>Phone: 9876543215</p>
+        </div>
+
+    </div>
+
+    <p id="noResults" class="no-results" style="display:none;">
+        No donors found. Try another blood group or city.
+    </p>
+
+</section>
+
+<footer class="footer">
+    <p>© 2026 LifeLine Blood Donor Management System</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

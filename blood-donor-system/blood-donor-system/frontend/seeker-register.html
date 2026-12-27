@@ -1,0 +1,231 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Seeker Registration | LifeLine</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Life<span>Line</span></div>
+    <nav style="display:flex; align-items:center; gap:28px;">
+        <a href="index.html">Home</a>
+        <a href="seeker-login.html">Login</a>
+        <a href="index.html" style="background:#fff1f1;color:#b42318;padding:9px 18px;border-radius:20px;font-weight:600;">Back</a>
+    </nav>
+</header>
+
+<section class="register-section">
+    <div class="register-card">
+        <h1>Blood Seeker Registration</h1>
+        <p>Create your account to find blood donors easily.</p>
+
+        <form id="seekerRegisterForm">
+
+            <div class="form-group">
+                <label for="seekerName">Full Name</label>
+                <input type="text" id="seekerName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seekerEmail">Email Address</label>
+                <input type="email" id="seekerEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seekerPassword">Password</label>
+                <input type="password" id="seekerPassword" placeholder="Create password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seekerConfirmPassword">Confirm Password</label>
+                <input type="password" id="seekerConfirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seekerPhone">Phone Number</label>
+                <input type="tel" id="seekerPhone" placeholder="Enter 10-digit phone number" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="requiredBloodGroup">Blood Group Required</label>
+                <select id="requiredBloodGroup" required>
+                    <option value="">Select Blood Group</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hospitalName">Hospital Name</label>
+                <input type="text" id="hospitalName" placeholder="Enter hospital name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seekerCity">City</label>
+                <input type="text" id="seekerCity" placeholder="Enter your city" required>
+            </div>
+
+            <div class="form-group">
+                <label for="bloodUnits">Required Blood Units</label>
+                <input type="number" id="bloodUnits" min="1" placeholder="Enter number of units" required>
+            </div>
+
+            <div class="form-group">
+                <label for="requiredDate">Required Date</label>
+                <input type="date" id="requiredDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seekerAddress">Additional Details</label>
+                <textarea id="seekerAddress" rows="3" placeholder="Enter additional details"></textarea>
+            </div>
+
+            <button type="submit" class="register-btn">Create Account</button>
+
+        </form>
+
+        <p id="seekerMessage"></p>
+
+        <p class="register-text">
+            Already have an account?
+            <a href="seeker-login.html">Login Here</a>
+        </p>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 LifeLine Blood Donor Management System</p>
+</footer>
+
+<script>
+
+document.getElementById("seekerRegisterForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const fullName = document.getElementById("seekerName").value.trim();
+    const email = document.getElementById("seekerEmail").value.trim();
+    const password = document.getElementById("seekerPassword").value;
+    const confirmPassword = document.getElementById("seekerConfirmPassword").value;
+    const phone = document.getElementById("seekerPhone").value.trim();
+    const city = document.getElementById("seekerCity").value.trim();
+
+    // Blood request details
+    const bloodGroup = document.getElementById("requiredBloodGroup").value;
+    const hospitalName = document.getElementById("hospitalName").value.trim();
+    const units = document.getElementById("bloodUnits").value;
+    const requiredDate = document.getElementById("requiredDate").value;
+    const additionalDetails = document.getElementById("seekerAddress").value.trim();
+
+    const message = document.getElementById("seekerMessage");
+
+    if (password.length < 6) {
+        message.style.color = "red";
+        message.textContent = "Password must contain at least 6 characters.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        message.style.color = "red";
+        message.textContent = "Please enter a valid 10-digit phone number.";
+        return;
+    }
+
+    message.style.color = "blue";
+    message.textContent = "Creating account... Please wait.";
+
+    try {
+
+        // STEP 1: Seeker Registration
+        const registerResponse = await fetch(
+            "/api/seeker/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    full_name: fullName,
+                    email: email,
+                    password: password,
+                    phone: phone,
+                    city: city
+                })
+            }
+        );
+
+        const registerResult = await registerResponse.json();
+
+        if (!registerResponse.ok) {
+            throw new Error(registerResult.message || "Registration failed.");
+        }
+
+        const seekerId = registerResult.seeker_id;
+
+        // STEP 2: Create Blood Request
+        message.textContent = "Account created! Submitting blood request...";
+
+        const requestResponse = await fetch(
+            "/api/blood-request/create",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    seeker_id: seekerId,
+                    blood_group: bloodGroup,
+                    units_required: Number(units),
+                    hospital_name: hospitalName,
+                    city: city,
+                    required_date: requiredDate,
+                    additional_details: additionalDetails
+                })
+            }
+        );
+
+        const requestResult = await requestResponse.json();
+
+        if (!requestResponse.ok) {
+            throw new Error(
+                "Account created, but blood request failed: " +
+                (requestResult.message || "Please try again.")
+            );
+        }
+
+        message.style.color = "green";
+        message.textContent =
+            "Account created and blood request submitted successfully!";
+
+        document.getElementById("seekerRegisterForm").reset();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+        console.error(error);
+    }
+});
+
+</script>
+
+</body>
+</html>
+```

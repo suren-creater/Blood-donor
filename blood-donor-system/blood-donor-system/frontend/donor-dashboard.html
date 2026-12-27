@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard | LifeLine</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- DONOR LOGIN PROTECTION -->
+    <script>
+        const storedDonor = sessionStorage.getItem("donor");
+
+        let donorSession = null;
+
+        try {
+            donorSession = storedDonor
+                ? JSON.parse(storedDonor)
+                : null;
+        } catch (error) {
+            donorSession = null;
+        }
+
+        if (!donorSession || !donorSession.donor_id) {
+            sessionStorage.removeItem("donor");
+
+            alert("Please login as a donor to access this page.");
+
+            window.location.replace("donor-login.html");
+        }
+    </script>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Life<span>Line</span>
+    </div>
+
+    <nav style="display:flex; align-items:center; gap:28px;">
+
+        <a href="index.html">Home</a>
+
+        <a href="search.html">Find Donors</a>
+
+        <a href="#" onclick="donorLogout(event)"
+           style="background:#fff1f1;color:#b42318;padding:9px 18px;border-radius:20px;font-weight:600;">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+<section class="dashboard-section">
+
+    <div class="dashboard-heading">
+
+        <div>
+            <h1>Donor Dashboard</h1>
+            <p>Welcome to your LifeLine donor account.</p>
+        </div>
+
+        <span class="admin-label">Blood Donor</span>
+
+    </div>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>My Blood Group</p>
+            <h2 id="myBloodGroup">Loading...</h2>
+            <span>Registered blood group</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Donation Status</p>
+            <h2 id="donationStatus">Loading...</h2>
+            <span>Current availability</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Donations</p>
+            <h2>0</h2>
+            <span>Donation history</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Account Status</p>
+            <h2>Active</h2>
+            <span>LifeLine member</span>
+        </div>
+
+    </div>
+
+
+    <!-- DONOR PROFILE -->
+
+    <div class="dashboard-table-card">
+
+        <div class="table-heading">
+            <h2>My Donor Profile</h2>
+        </div>
+
+        <div style="padding:20px; line-height:2;">
+
+            <p>
+                <strong>Name:</strong>
+                <span id="donorName">Loading...</span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="donorEmail">Loading...</span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span id="donorPhone">Loading...</span>
+            </p>
+
+            <p>
+                <strong>Blood Group:</strong>
+                <span id="profileBloodGroup">Loading...</span>
+            </p>
+
+            <p>
+                <strong>City:</strong>
+                <span id="donorCity">Loading...</span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DONATION AVAILABILITY -->
+
+    <div class="dashboard-table-card" style="margin-top:25px;">
+
+        <div style="padding:20px;">
+
+            <h2>Donation Availability</h2>
+
+            <p style="margin:12px 0;">
+                Update your availability status.
+            </p>
+
+            <select
+                id="availabilitySelect"
+                style="padding:12px; border:1px solid #ddd; border-radius:8px;">
+
+                <option value="Available">Available</option>
+
+                <option value="Not Available">Not Available</option>
+
+            </select>
+
+            <button
+                onclick="updateAvailability()"
+                style="padding:12px 22px; margin-left:10px; background:#c62828; color:white; border:none; border-radius:8px; cursor:pointer;">
+
+                Update Status
+
+            </button>
+
+            <p id="availabilityMessage" style="margin-top:15px;"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+
+    <p>© 2026 LifeLine Blood Donor Management System</p>
+
+</footer>
+
+
+<script>
+
+// GET DONOR DETAILS
+
+const donorData = donorSession;
+
+
+// DISPLAY DONOR DETAILS
+
+function displayDonorDetails() {
+
+    if (!donorData) {
+        return;
+    }
+
+    document.getElementById("donorName").textContent =
+        donorData.full_name || "Not available";
+
+    document.getElementById("donorEmail").textContent =
+        donorData.email || "Not available";
+
+    document.getElementById("donorPhone").textContent =
+        donorData.phone || "Not available";
+
+    document.getElementById("profileBloodGroup").textContent =
+        donorData.blood_group || "Not available";
+
+    document.getElementById("donorCity").textContent =
+        donorData.city || "Not available";
+
+    document.getElementById("myBloodGroup").textContent =
+        donorData.blood_group || "Not available";
+
+    document.getElementById("donationStatus").textContent =
+        donorData.availability || "Available";
+
+    document.getElementById("availabilitySelect").value =
+        donorData.availability || "Available";
+}
+
+
+// INITIALIZE DASHBOARD
+
+displayDonorDetails();
+
+
+// UPDATE DONOR AVAILABILITY
+
+async function updateAvailability() {
+
+    const status =
+        document.getElementById("availabilitySelect").value;
+
+    const message =
+        document.getElementById("availabilityMessage");
+
+    if (!donorData || !donorData.donor_id) {
+
+        message.style.color = "red";
+        message.textContent = "Please login again.";
+
+        return;
+    }
+
+    message.style.color = "blue";
+    message.textContent = "Updating... Please wait.";
+
+    try {
+
+        const response = await fetch(
+            "/api/donor/availability",
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                credentials: "include",
+
+                body: JSON.stringify({
+                    availability: status
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+
+            // UPDATE LOCAL DONOR DETAILS
+
+            donorData.availability = status;
+
+            sessionStorage.setItem(
+                "donor",
+                JSON.stringify(donorData)
+            );
+
+            document.getElementById("donationStatus").textContent =
+                status;
+
+            message.style.color = "green";
+
+            message.textContent =
+                result.message || "Availability updated successfully!";
+
+        } else {
+
+            message.style.color = "red";
+
+            message.textContent =
+                result.message || "Unable to update availability.";
+
+        }
+
+    } catch (error) {
+
+        console.error("Availability update error:", error);
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Backend connection failed. Please try again.";
+
+    }
+
+}
+
+
+// DONOR LOGOUT
+
+async function donorLogout(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    try {
+
+        const response = await fetch(
+            "/api/logout",
+            {
+                method: "POST",
+                credentials: "include"
+            }
+        );
+
+        if (!response.ok) {
+            console.error("Backend logout failed.");
+        }
+
+    } catch (error) {
+
+        console.error("Logout error:", error);
+
+    }
+
+    // CLEAR DONOR SESSION DATA
+
+    sessionStorage.removeItem("donor");
+
+    alert("You have logged out successfully!");
+
+    window.location.replace("donor-login.html");
+
+}
+
+</script>
+
+</body>
+</html>
