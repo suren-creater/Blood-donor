@@ -50,21 +50,19 @@ CORS(
 # FRONTEND CONFIGURATION
 # ==========================================
 
-
-# ==========================================
-# FRONTEND CONFIGURATION
-# ==========================================
-
 FRONTEND_FOLDER = os.path.abspath(
     os.path.join(app.root_path, "..", "frontend")
 )
 
+
 @app.route("/health")
 def health():
     return {"status": "ok"}, 200
+
+
 @app.route("/")
 def home():
-    return send_from_directory(FRONTEND_FOLDER, "index.html")
+    return send_from_directory(FRONTEND_DIR, "index.html")
 
 
 @app.route("/<path:filename>")
@@ -202,6 +200,11 @@ def seeker_register():
 
         connection.commit()
         seeker_id = cursor.lastrowid
+
+        session.clear()
+        session["user_type"] = "seeker"
+        session["seeker_id"] = seeker_id
+        session.permanent = True
 
         return jsonify({
             "message": "Seeker registered successfully!",
