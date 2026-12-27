@@ -243,8 +243,7 @@ console.log("SEEKER DATA:",
 
         alert("Please login as a Blood Seeker.");
 
-        window.location.href =
-            "http://127.0.0.1:5500/frontend/seeker-login.html";
+        window.location.href = "seeker-login.html";
 
         return;
     }
@@ -478,9 +477,7 @@ async function seekerLogout(event) {
 
         alert("Logged out successfully!");
 
-        window.location.replace(
-            "http://127.0.0.1:5500/frontend/seeker-login.html"
-        );
+        window.location.replace("seeker-login.html");
 
     }
 
