@@ -59,7 +59,9 @@ FRONTEND_FOLDER = os.path.abspath(
     os.path.join(app.root_path, "..", "frontend")
 )
 
-
+@app.route("/health")
+def health():
+    return {"status": "ok"}, 200
 @app.route("/")
 def home():
     return send_from_directory(FRONTEND_FOLDER, "index.html")
