@@ -157,6 +157,7 @@ document.getElementById("seekerRegisterForm").addEventListener("submit", async f
             "/api/seeker/register",
             {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -185,6 +186,7 @@ document.getElementById("seekerRegisterForm").addEventListener("submit", async f
             "/api/blood-request/create",
             {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json"
                 },
